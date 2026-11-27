@@ -1,0 +1,80 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>FreeGPT</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101827;color:white;font-family:Arial,sans-serif}
+header{padding:18px;background:#17243a;display:flex;align-items:center;gap:12px}
+.logo{background:#2563eb;padding:12px;border-radius:12px;font-weight:bold}
+h2{margin:0;font-size:21px}
+nav{display:flex;gap:10px;padding:15px}
+button{border:0;border-radius:12px;padding:13px;background:#263650;color:white;font-size:15px}
+button.active,.send{background:#2563eb}
+main{padding:15px}
+.panel{background:#17243a;border-radius:16px;padding:16px;margin-bottom:15px}
+textarea,input{width:100%;padding:14px;border:1px solid #35445c;border-radius:12px;background:#101827;color:white;font-size:16px}
+textarea{min-height:110px;resize:vertical}
+.send{width:100%;margin-top:10px}
+#result{white-space:pre-wrap;line-height:1.5;margin-top:15px}
+small{color:#9aabc3}
+.hidden{display:none}
+select{padding:12px;border-radius:10px;background:#101827;color:white;width:100%;margin:12px 0}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">FG</div>
+<h2>FreeGPT</h2>
+</header>
+<nav>
+<button class="active" onclick="show('chat',this)">💬 Чат</button>
+<button onclick="show('image',this)">🎨 Картинки</button>
+</nav>
+<main>
+<section id="chat">
+<div class="panel">
+<h3>Твой личный ИИ</h3>
+<small>Добро пожаловать в FreeGPT!</small>
+<div id="result">Здесь будет твоя переписка с ИИ.</div>
+</div>
+<div class="panel">
+<textarea id="message" placeholder="Напиши сообщение..."></textarea>
+<button class="send" onclick="sendMessage()">Отправить</button>
+</div>
+</section>
+<section id="image" class="hidden">
+<div class="panel">
+<h3>Генератор изображений</h3>
+<p>Опиши изображение, которое хочешь создать.</p>
+<textarea id="prompt" placeholder="Например: фантастический пейзаж на закате..."></textarea>
+<select id="style">
+<option>Реализм</option>
+<option>Аниме</option>
+<option>Цифровая живопись</option>
+</select>
+<button class="send" onclick="generate()">Создать изображение</button>
+<p id="notice"><small>Генератор подключим на следующем этапе.</small></p>
+</div>
+</section>
+</main>
+<script>
+function show(id,btn){
+document.getElementById('chat').classList.toggle('hidden',id!=='chat');
+document.getElementById('image').classList.toggle('hidden',id!=='image');
+document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+btn.classList.add('active');
+}
+function sendMessage(){
+alert('Чат ИИ пока не подключён. Подключим его следующим шагом!');
+}
+function generate(){
+alert('Генератор изображений пока не подключён. Добавим его следующим шагом!');
+}
+</script>
+</body>
+</html>
